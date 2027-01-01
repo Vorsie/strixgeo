@@ -67,6 +67,12 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Read-only token for every job: they check out, restore caches and run
+# local gates, and none writes back to GitHub (no comments, releases or
+# pushes). A job that ever needs more widens it on that job alone.
+permissions:
+  contents: read
+
 jobs:
   lint-types:
     name: Ruff + mypy
