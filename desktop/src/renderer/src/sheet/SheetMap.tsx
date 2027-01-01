@@ -13,15 +13,11 @@ import { basemapById } from '../utils/basemapSources'
 import { computeMapExtent, pickScaleBarM } from './mapExtent'
 import { projectColour } from './projectPalette'
 import { TILE_WAIT_MS } from './sheetConstants'
+import { attributionText } from './attributionText'
 import type { SheetPayload } from './sheetPayload'
 
 const INK = '#1f2933'
 const LINE = '#c8442b'
-
-/** The tile provider's attribution as plain text — the print has no links to click. */
-function attributionText(html: string): string {
-  return html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
-}
 
 export function SheetMap({ payload, offlineLabel, onReady }: {
   payload: SheetPayload; offlineLabel: string; onReady: (offline: boolean) => void
