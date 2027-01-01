@@ -58,7 +58,10 @@ if (-not $DownloadDir) {
 # docker-compose.yml pins the postgis image by digest, #219).
 $PostgresUrl = 'https://get.enterprisedb.com/postgresql/postgresql-16.10-1-windows-x64-binaries.zip'
 $PostgresSha256 = 'EBB3B6AF4FA69DEA9951B66855BC4D42DC04E56CCB9AA7024CE3C58BD89D6B0C'
-$PostgisUrl = 'https://download.osgeo.org/postgis/windows/pg16/postgis-bundle-pg16-3.6.2x64.zip'
+# The archive/ folder: OSGeo keeps only the newest bundle one level up and moves
+# older ones here, so the top-level URL of a pinned version turns into a 404
+# on the next PostGIS release (3.7.0 broke the hosted build, run 53132048568).
+$PostgisUrl = 'https://download.osgeo.org/postgis/windows/pg16/archive/postgis-bundle-pg16-3.6.2x64.zip'
 $PostgisSha256 = '9F4E8A30D69ED7CC0088DD3D218AC65BD4E26AA5B7BFFCB2EBD7DCB74A4FF2A6'
 $PostgisDirName = 'postgis-bundle-pg16-3.6.2x64'
 
