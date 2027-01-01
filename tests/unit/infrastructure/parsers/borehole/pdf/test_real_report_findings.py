@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pymupdf
 import pytest
 
@@ -43,7 +44,9 @@ def test_every_reprinted_row_is_read_once(parsed) -> None:
     """Sheet 2 reprints the clay end and the cut sand: still the seven intervals, no gap."""
     _, (borehole,) = parsed
     assert [(i.depth_top_m, i.depth_base_m) for i in borehole.intervals] == pytest.approx(
-        [(0.0, 0.1), (0.1, 0.5), (0.5, 1.5), (1.5, 2.5), (2.5, 4.5), (4.5, 5.0), (5.0, 7.28)]
+        np.array(
+            [(0.0, 0.1), (0.1, 0.5), (0.5, 1.5), (1.5, 2.5), (2.5, 4.5), (4.5, 5.0), (5.0, 7.28)]
+        )
     )
     assert sum(1 for i in borehole.intervals if i.description.startswith("Klei, matig zandig")) == 1
     assert not [i for i in borehole.issues if i.level == ValidationLevel.ERROR]
