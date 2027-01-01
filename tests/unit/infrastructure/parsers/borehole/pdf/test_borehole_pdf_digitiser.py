@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 
+import numpy as np
 import pytest
 
 from groundmodel.infrastructure.parsers.borehole.pdf.borehole_pdf_digitiser import (
@@ -53,7 +54,9 @@ def test_intervals_take_their_depths_from_the_printed_levels(borehole) -> None:
     """Ground 6.50 m TAW: levels 650/640/600/500/400/200/150/-78 -> depths 0..7.28 m."""
     tops_bases = [(i.depth_top_m, i.depth_base_m) for i in borehole.intervals]
     assert tops_bases == pytest.approx(
-        [(0.0, 0.1), (0.1, 0.5), (0.5, 1.5), (1.5, 2.5), (2.5, 4.5), (4.5, 5.0), (5.0, 7.28)]
+        np.array(
+            [(0.0, 0.1), (0.1, 0.5), (0.5, 1.5), (1.5, 2.5), (2.5, 4.5), (4.5, 5.0), (5.0, 7.28)]
+        )
     )
 
 
