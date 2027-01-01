@@ -18,6 +18,7 @@ import io
 from uuid import UUID, uuid4
 
 import ezdxf
+import numpy as np
 import pytest
 
 from groundmodel.application.section_snapshot import (
@@ -251,7 +252,7 @@ def test_per_formation_polyline_with_sorted_along_distance() -> None:
     polylines = list(doc.modelspace().query("LWPOLYLINE"))
     assert len(polylines) == 1
     points = [(p[0], p[1]) for p in polylines[0].get_points()]
-    assert points == pytest.approx([(0.0, 8.0), (50.0, 7.5), (100.0, 7.0)])
+    assert points == pytest.approx(np.array([(0.0, 8.0), (50.0, 7.5), (100.0, 7.0)]))
 
 
 def test_single_contact_renders_as_circle_marker() -> None:
