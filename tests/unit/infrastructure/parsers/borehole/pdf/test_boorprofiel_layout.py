@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 from groundmodel.infrastructure.parsers.borehole.pdf.borehole_pdf_digitiser import (
@@ -47,7 +48,7 @@ def test_levels_in_m_taw_become_depths_below_the_first_level(parsed) -> None:
     """6.61 / 4.11 / 1.61 / 1.11 / -22.49 m TAW -> 0 / 2.50 / 5.00 / 5.50 / 29.10 m."""
     _, borehole = parsed
     assert [(i.depth_top_m, i.depth_base_m) for i in borehole.intervals] == pytest.approx(
-        [(0.0, 2.5), (2.5, 5.0), (5.0, 5.5), (5.5, 29.1)]
+        np.array([(0.0, 2.5), (2.5, 5.0), (5.0, 5.5), (5.5, 29.1)])
     )
     assert borehole.header.ground_level_m == pytest.approx(6.61)
     assert borehole.header.ground_level_source == "first-level"
