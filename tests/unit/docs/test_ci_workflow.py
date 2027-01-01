@@ -86,3 +86,10 @@ def test_every_setup_uv_step_pins_one_uv_that_reads_the_local_lockfile() -> None
     assert _version_tuple(str(pins[0]))[:2] >= local, (
         f"CI uv {pins[0]} is older than local uv {out.strip()}"
     )
+
+
+def test_workflow_token_is_read_only() -> None:
+    """The CI token may only read the repository: no job writes back to GitHub."""
+    assert _workflow().get("permissions") == {"contents": "read"}
+    for name, job in _workflow()["jobs"].items():
+        assert "permissions" not in job, f"job {name} widens the token"

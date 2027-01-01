@@ -67,6 +67,12 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Read-only token for every job: they check out, restore caches and run
+# local gates, and none writes back to GitHub (no comments, releases or
+# pushes). A job that ever needs more widens it on that job alone.
+permissions:
+  contents: read
+
 jobs:
   lint-types:
     name: Ruff + mypy
@@ -80,7 +86,7 @@ jobs:
           ref: ${{ github.event_name == 'schedule' && 'develop' || '' }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v3 (SHA-pinned, #219)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2 (SHA-pinned, #219)
         with:
           version: "0.13.1"
           enable-cache: true
@@ -118,7 +124,7 @@ jobs:
           ref: ${{ github.event_name == 'schedule' && 'develop' || '' }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v3 (SHA-pinned, #219)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2 (SHA-pinned, #219)
         with:
           # Pin uv major-minor so future breaking changes don't
           # surprise CI. Bump explicitly when the local dev env
@@ -157,12 +163,12 @@ jobs:
       - name: Set up Python 3.11
         # Needed for the eslint-reason script that runs first.
         # No deps beyond stdlib so no requirements install.
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v5 (SHA-pinned, #219)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0 (SHA-pinned, #219)
         with:
           python-version: "3.11"
 
       - name: Set up Node 22 LTS
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v4 (SHA-pinned, #219)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0 (SHA-pinned, #219)
         with:
           # Node 22 LTS is load-bearing — Node 24.15 segfaults on
           # the vite/vitest static-ESM resolver path. CLAUDE.md
@@ -240,7 +246,7 @@ jobs:
           ref: ${{ github.event_name == 'schedule' && 'develop' || '' }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v3 (SHA-pinned, #219)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2 (SHA-pinned, #219)
         with:
           version: "0.13.1"
           enable-cache: true

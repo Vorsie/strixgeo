@@ -98,7 +98,7 @@ test.describe('flow_boot_open', () => {
         e =>
           !e.includes('Failed to fetch') &&
           !e.includes('Could not load image') &&
-          !e.includes('ion.cesium.com'),
+          !mentionsHost(e, 'ion.cesium.com'),
       )
       // Allow up to 0 real errors — any 500 from /lenses would appear here.
       expect(realErrors).toHaveLength(0)
@@ -107,3 +107,22 @@ test.describe('flow_boot_open', () => {
     }
   })
 })
+
+/**
+ * True when a URL in the console message points at ``host`` or a true
+ * subdomain of it. Parses each URL instead of a substring test, so a
+ * message naming ``ion.cesium.com.example.org`` is not mistaken for
+ * Cesium telemetry.
+ */
+function mentionsHost(message: string, host: string): boolean {
+  for (const raw of message.match(/https?:\/\/[^\s'"<>)]+/gi) ?? []) {
+    let hostname: string
+    try {
+      hostname = new URL(raw).hostname.toLowerCase()
+    } catch {
+      continue
+    }
+    if (hostname === host || hostname.endsWith(`.${host}`)) return true
+  }
+  return false
+}
